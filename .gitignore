@@ -1,0 +1,4 @@
+node_modules/
+kinship.db
+.vscode/
+.env
