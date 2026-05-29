@@ -6,357 +6,350 @@
     <title>Kinship Dashboard</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f8fafc;
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+        .nav-link { transition: 0.2s ease; }
+        .nav-link:hover { color: #2563eb; }
+        .btn { transition: 0.2s ease; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: scale(0.97); }
+
+        #ai-chat-bubble { position: fixed; bottom: 90px; right: 24px; z-index: 999; }
+        @media (min-width: 768px) { #ai-chat-bubble { bottom: 32px; } }
+
+        #chat-toggle-btn {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #chat-toggle-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,99,235,0.5); }
+        #chat-toggle-btn svg { width: 26px; height: 26px; fill: white; }
+
+        #chat-window {
+            position: absolute; bottom: 68px; right: 0;
+            width: 340px; max-height: 480px;
+            background: white; border-radius: 20px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+            display: flex; flex-direction: column; overflow: hidden;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        #chat-window.hidden { opacity: 0; pointer-events: none; transform: translateY(12px) scale(0.97); }
+
+        #chat-header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+        }
+        #chat-header .avatar {
+            width: 32px; height: 32px; background: rgba(255,255,255,0.2);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;
+        }
+        #chat-header .info h4 { color: white; font-weight: 700; font-size: 14px; margin: 0; }
+        #chat-header .info p { color: rgba(255,255,255,0.75); font-size: 11px; margin: 0; }
+        #chat-header .online-dot {
+            width: 8px; height: 8px; background: #4ade80;
+            border-radius: 50%; margin-left: auto; box-shadow: 0 0 6px #4ade80;
         }
 
-        .card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        #chat-messages {
+            flex: 1; overflow-y: auto; padding: 14px;
+            display: flex; flex-direction: column; gap: 10px; background: #f8fafc;
+        }
+        #chat-messages::-webkit-scrollbar { width: 4px; }
+        #chat-messages::-webkit-scrollbar-track { background: transparent; }
+        #chat-messages::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+
+        .chat-msg {
+            max-width: 85%; padding: 9px 13px; border-radius: 14px;
+            font-size: 13px; line-height: 1.5; animation: msgIn 0.2s ease;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.bot {
+            background: white; color: #1e293b;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07); align-self: flex-start;
+        }
+        .chat-msg.user {
+            background: #2563eb; color: white;
+            border-bottom-right-radius: 4px; align-self: flex-end;
+        }
+        .chat-msg.typing {
+            background: white; align-self: flex-start;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07); padding: 12px 16px;
+        }
+        .typing-dots { display: flex; gap: 4px; align-items: center; }
+        .typing-dots span {
+            width: 7px; height: 7px; background: #94a3b8;
+            border-radius: 50%; animation: bounce 1.2s infinite;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
         }
 
-        .nav-link {
-            transition: 0.2s ease;
+        #chat-suggestions {
+            padding: 8px 14px 0; display: flex; flex-wrap: wrap; gap: 6px; background: #f8fafc;
         }
-
-        .nav-link:hover {
-            color: #2563eb;
+        .suggestion-chip {
+            background: white; border: 1px solid #e2e8f0; border-radius: 20px;
+            padding: 5px 12px; font-size: 11px; color: #2563eb;
+            cursor: pointer; transition: 0.15s; font-weight: 500;
         }
+        .suggestion-chip:hover { background: #2563eb; color: white; border-color: #2563eb; }
 
-        .btn {
-            transition: 0.2s ease;
+        #chat-input-area {
+            padding: 12px 14px; background: white;
+            border-top: 1px solid #f1f5f9; display: flex; gap: 8px; align-items: center;
         }
-
-        .btn:hover {
-            transform: translateY(-2px);
+        #chat-input {
+            flex: 1; border: 1px solid #e2e8f0; border-radius: 20px;
+            padding: 8px 14px; font-size: 13px; outline: none;
+            font-family: 'Inter', sans-serif; transition: border-color 0.15s;
         }
+        #chat-input:focus { border-color: #2563eb; }
+        #chat-send-btn {
+            width: 34px; height: 34px; background: #2563eb; border: none;
+            border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.15s; flex-shrink: 0;
+        }
+        #chat-send-btn:hover { background: #1d4ed8; }
+        #chat-send-btn svg { width: 15px; height: 15px; fill: white; }
 
-        .btn:active {
-            transform: scale(0.97);
+        #chat-badge {
+            position: absolute; top: -4px; right: -4px;
+            width: 18px; height: 18px; background: #ef4444;
+            border-radius: 50%; font-size: 10px; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; border: 2px solid white;
         }
     </style>
 </head>
 
 <body class="min-h-screen">
 
-    <!-- NAVBAR -->
-    <nav class="bg-white shadow sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-            <div class="text-3xl font-extrabold text-blue-700">
-                Kinship
-            </div>
-
-            <div class="hidden md:flex items-center gap-8">
-                <a href="/" class="nav-link text-blue-700 font-semibold">
-                    Dashboard
-                </a>
-
-                <a href="/kinship_add_expense/code.html" class="nav-link text-gray-600">
-                    Add Expense
-                </a>
-
-                <a href="/kinship_balances_breakdown/code.html" class="nav-link text-gray-600">
-                    Balances
-                </a>
-
-                <a href="/kinship_settle_up/code.html" class="nav-link text-gray-600">
-                    Settle Up
-                </a>
-                <button
-    onclick="logout()"
-    class="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition"
->
-    Logout
-</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- MAIN -->
-    <main class="max-w-7xl mx-auto px-6 py-8">
-
-        <!-- HEADER -->
-        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-10">
-
-            <div>
-                <h1 class="text-4xl font-bold text-gray-800">
-                    Household Dashboard
-                </h1>
-
-                <p class="text-gray-500 mt-2">
-                    Track expenses, balances, and settlements.
-                </p>
-            </div>
-
-            <button
-                onclick="window.location.href='/kinship_add_expense/code.html'"
-                class="btn bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold"
-            >
-                + Add Expense
+<!-- NAVBAR -->
+<nav class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-extrabold text-blue-700">Kinship</div>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="/" class="nav-link text-blue-700 font-semibold">Dashboard</a>
+            <a href="/kinship_add_expense/code.html" class="nav-link text-gray-600">Add Expense</a>
+            <a href="/kinship_balances_breakdown/code.html" class="nav-link text-gray-600">Balances</a>
+            <a href="/kinship_settle_up/code.html" class="nav-link text-gray-600">Settle Up</a>
+            <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition">
+                Logout
             </button>
         </div>
+    </div>
+</nav>
 
-        <!-- SUMMARY -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-6 py-8">
 
-            <div class="card p-6">
-                <p class="text-sm text-gray-500 uppercase font-semibold">
-                    Total Owed To You
-                </p>
-
-                <h2 id="total-owed-to-you" class="text-3xl font-bold text-green-600 mt-3">
-                    ₹0.00
-                </h2>
-            </div>
-
-            <div class="card p-6">
-                <p class="text-sm text-gray-500 uppercase font-semibold">
-                    Total You Owe
-                </p>
-
-                <h2 id="total-you-owe" class="text-3xl font-bold text-red-600 mt-3">
-                    ₹0.00
-                </h2>
-            </div>
-
-            <div class="card p-6">
-                <p class="text-sm text-gray-500 uppercase font-semibold">
-                    Upcoming Bills
-                </p>
-
-                <h2 id="upcoming-bills" class="text-3xl font-bold text-blue-700 mt-3">
-                    ₹0.00
-                </h2>
-            </div>
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-10">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800">Household Dashboard</h1>
+            <p class="text-gray-500 mt-2">Track expenses, balances, and settlements.</p>
         </div>
-                <!-- CONTENT GRID -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <button onclick="window.location.href='/kinship_add_expense/code.html'"
+            class="btn bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold">
+            + Add Expense
+        </button>
+    </div>
 
-            <!-- RECENT ACTIVITY -->
-            <div class="card p-6">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-2xl font-bold text-gray-800">
-                        Recent Activity
-                    </h3>
-                </div>
+    <!-- SUMMARY CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="card p-6">
+            <p class="text-sm text-gray-500 uppercase font-semibold">Total Owed To You</p>
+            <h2 id="total-owed-to-you" class="text-3xl font-bold text-green-600 mt-3">₹0.00</h2>
+        </div>
+        <div class="card p-6">
+            <p class="text-sm text-gray-500 uppercase font-semibold">Total You Owe</p>
+            <h2 id="total-you-owe" class="text-3xl font-bold text-red-600 mt-3">₹0.00</h2>
+        </div>
+        <div class="card p-6">
+            <p class="text-sm text-gray-500 uppercase font-semibold">Upcoming Bills</p>
+            <h2 id="upcoming-bills" class="text-3xl font-bold text-blue-700 mt-3">₹0.00</h2>
+        </div>
+    </div>
 
-                <div id="activity-feed" class="space-y-4">
-                    <p class="text-gray-500">
-                        Loading activity...
-                    </p>
-                </div>
+    <!-- CONTENT GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <div class="card p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Recent Activity</h3>
             </div>
-
-            <!-- BALANCES -->
-            <div class="card p-6">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-2xl font-bold text-gray-800">
-                        Roommate Balances
-                    </h3>
-                </div>
-
-                <div id="roommates-list" class="space-y-4">
-                    <p class="text-gray-500">
-                        Loading balances...
-                    </p>
-                </div>
+            <div id="activity-feed" class="space-y-4">
+                <p class="text-gray-500">Loading activity...</p>
             </div>
         </div>
 
-        <!-- ERROR -->
-        <div
-            id="error-box"
-            class="hidden mt-8 bg-red-100 border border-red-300 text-red-700 px-5 py-4 rounded-xl"
-        ></div>
-
-    </main>
-
-    <!-- MOBILE NAV -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t z-50">
-        <div class="flex justify-around py-3">
-
-            <a href="/" class="text-blue-700 font-semibold">
-                Home
-            </a>
-
-            <a href="/kinship_add_expense/code.html" class="text-gray-600">
-                Expense
-            </a>
-
-            <a href="/kinship_balances_breakdown/code.html" class="text-gray-600">
-                Balances
-            </a>
-
-            <a href="/kinship_settle_up/code.html" class="text-gray-600">
-                Settle
-            </a>
-            <button onclick="logout()" class="text-red-600 font-semibold">
-    Logout
-</button>
+        <div class="card p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Roommate Balances</h3>
+            </div>
+            <div id="roommates-list" class="space-y-4">
+                <p class="text-gray-500">Loading balances...</p>
+            </div>
         </div>
-    </nav>
+    </div>
 
-    <script>
+    <div id="error-box" class="hidden mt-8 bg-red-100 border border-red-300 text-red-700 px-5 py-4 rounded-xl"></div>
 
-        function showError(message) {
-            const box = document.getElementById("error-box");
-            box.textContent = message;
-            box.classList.remove("hidden");
-        }
+</main>
 
-        async function safeFetch(url) {
-            const response = await fetch(url);
+<!-- MOBILE NAV -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t z-50">
+    <div class="flex justify-around py-3">
+        <a href="/" class="text-blue-700 font-semibold">Home</a>
+        <a href="/kinship_add_expense/code.html" class="text-gray-600">Expense</a>
+        <a href="/kinship_balances_breakdown/code.html" class="text-gray-600">Balances</a>
+        <a href="/kinship_settle_up/code.html" class="text-gray-600">Settle</a>
+        <button onclick="logout()" class="text-red-600 font-semibold">Logout</button>
+    </div>
+</nav>
 
-            if (!response.ok) {
-                throw new Error("Request failed: " + url);
-            }
 
-            return response.json();
-        }
+<!-- AI CHAT WIDGET -->
+<div id="ai-chat-bubble">
+    <div id="chat-window" class="hidden">
+        <div id="chat-header">
+            <div class="avatar">🤖</div>
+            <div class="info">
+                <h4>Kinship AI</h4>
+                <p>Powered by Llama · Ask me anything</p>
+            </div>
+            <div class="online-dot"></div>
+        </div>
 
-        async function loadDashboard() {
-            try {
+        <div id="chat-messages">
+            <div class="chat-msg bot">
+                👋 Hi! I'm your Kinship AI assistant, powered by Grok.<br><br>
+                Ask me anything about your expenses, balances, or spending habits!
+            </div>
+        </div>
 
-                // SUMMARY
-                const summary = await safeFetch('/api/dashboard/summary');
+        <div id="chat-suggestions">
+            <button class="suggestion-chip" onclick="sendSuggestion(this)">💰 What do I owe?</button>
+            <button class="suggestion-chip" onclick="sendSuggestion(this)">📊 Spending summary</button>
+            <button class="suggestion-chip" onclick="sendSuggestion(this)">🏠 Who owes me?</button>
+            <button class="suggestion-chip" onclick="sendSuggestion(this)">💡 Save money tips</button>
+        </div>
 
-                document.getElementById('total-owed-to-you').textContent =
-                    '₹' + Number(summary.totalOwedToYou || 0).toFixed(2);
+        <div id="chat-input-area">
+            <input id="chat-input" type="text" placeholder="Ask about your expenses..." maxlength="300"/>
+            <button id="chat-send-btn" onclick="sendMessage()">
+                <svg viewBox="0 0 24 24"><path d="M2 21L23 12 2 3v7l15 2-15 2v7z"/></svg>
+            </button>
+        </div>
+    </div>
 
-                document.getElementById('total-you-owe').textContent =
-                    '₹' + Number(summary.totalYouOwe || 0).toFixed(2);
+    <div style="position:relative; display:inline-block;">
+        <button id="chat-toggle-btn" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+        </button>
+        <div id="chat-badge">1</div>
+    </div>
+</div>
 
-                document.getElementById('upcoming-bills').textContent =
-                    '₹' + Number(summary.upcomingBills || 0).toFixed(2);
 
-                // ACTIVITY
-                const activity = await safeFetch('/api/activity');
+<script>
 
-                const activityFeed = document.getElementById('activity-feed');
-                activityFeed.innerHTML = '';
+/* ══════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════ */
 
-                if (!activity.length) {
-                    activityFeed.innerHTML = `
-                        <p class="text-gray-500">
-                            No activity yet.
-                        </p>
-                    `;
-                }
-                                else {
-                    activity.forEach(item => {
-                        const row = document.createElement('div');
+function showError(message) {
+    const box = document.getElementById("error-box");
+    box.textContent = message;
+    box.classList.remove("hidden");
+}
 
-                        row.className =
-                            'border border-gray-200 rounded-xl p-4 hover:bg-gray-50 transition';
+async function safeFetch(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Request failed: " + url);
+    return response.json();
+}
 
-                        row.innerHTML = `
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="font-semibold text-gray-800">
-                                        ${item.payer_name || 'Unknown'}
-                                    </p>
-
-                                    <p class="text-sm text-gray-500 mt-1">
-                                        ${item.description || 'Expense'}
-                                    </p>
-
-                                    <p class="text-xs text-gray-400 mt-2">
-                                        ${item.date || ''}
-                                    </p>
-                                </div>
-
-                                <div class="text-red-600 font-bold">
-                                    ₹${Number(item.amount || 0).toFixed(2)}
-                                </div>
-                            </div>
-                        `;
-
-                        activityFeed.appendChild(row);
-                    });
-                }
-
-                // BALANCES
-                const balances = await safeFetch('/api/balances');
-
-                const roommatesList = document.getElementById('roommates-list');
-                roommatesList.innerHTML = '';
-
-                if (!balances.length) {
-                    roommatesList.innerHTML = `
-                        <p class="text-gray-500">
-                            No balances found.
-                        </p>
-                    `;
-                }
-                else {
-                    balances.forEach(balance => {
-
-                        const amount = Number(balance.amount || 0);
-
-                        let status = '';
-                        let color = '';
-
-                        if (amount === 0) {
-                            status = 'All settled';
-                            color = 'text-gray-500';
-                        }
-                        else if (amount > 0) {
-                            status = `Owes you ₹${amount.toFixed(2)}`;
-                            color = 'text-green-600';
-                        }
-                        else {
-                            status = `You owe ₹${Math.abs(amount).toFixed(2)}`;
-                            color = 'text-red-600';
-                        }
-
-                        const row = document.createElement('div');
-
-                        row.className =
-                            'border border-gray-200 rounded-xl p-4 hover:bg-gray-50 transition';
-
-                        row.innerHTML = `
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <p class="font-semibold text-gray-800">
-                                        ${balance.user?.name || 'Unknown User'}
-                                    </p>
-
-                                    <p class="text-sm ${color}">
-                                        ${status}
-                                    </p>
-                                </div>
-                            </div>
-                        `;
-
-                        roommatesList.appendChild(row);
-                    });
-                }
-
-            }
-            catch (error) {
-                console.error(error);
-
-                showError(
-                    'Dashboard failed to load. Check backend server, API routes, or database.'
-                );
-            }
-        }
-
-        async function logout() {
+async function loadDashboard() {
     try {
-        await fetch('/api/auth/logout', {
-            method: 'POST'
-        });
+        const summary = await safeFetch('/api/dashboard/summary');
+        document.getElementById('total-owed-to-you').textContent = '₹' + Number(summary.totalOwedToYou || 0).toFixed(2);
+        document.getElementById('total-you-owe').textContent     = '₹' + Number(summary.totalYouOwe    || 0).toFixed(2);
+        document.getElementById('upcoming-bills').textContent    = '₹' + Number(summary.upcomingBills  || 0).toFixed(2);
 
+        const activity = await safeFetch('/api/activity');
+        const activityFeed = document.getElementById('activity-feed');
+        activityFeed.innerHTML = '';
+
+        if (!activity.length) {
+            activityFeed.innerHTML = '<p class="text-gray-500">No activity yet.</p>';
+        } else {
+            activity.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'border border-gray-200 rounded-xl p-4 hover:bg-gray-50 transition';
+                row.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-semibold text-gray-800">${item.payer_name || 'Unknown'}</p>
+                            <p class="text-sm text-gray-500 mt-1">${item.description || 'Expense'}</p>
+                            <p class="text-xs text-gray-400 mt-2">${item.date || ''}</p>
+                        </div>
+                        <div class="text-red-600 font-bold">₹${Number(item.amount || 0).toFixed(2)}</div>
+                    </div>`;
+                activityFeed.appendChild(row);
+            });
+        }
+
+        const balances = await safeFetch('/api/balances');
+        const roommatesList = document.getElementById('roommates-list');
+        roommatesList.innerHTML = '';
+
+        if (!balances.length) {
+            roommatesList.innerHTML = '<p class="text-gray-500">No balances found.</p>';
+        } else {
+            balances.forEach(balance => {
+                const amount = Number(balance.amount || 0);
+                let status = '', color = '';
+                if (amount === 0)    { status = 'All settled';                             color = 'text-gray-500';  }
+                else if (amount > 0) { status = `Owes you ₹${amount.toFixed(2)}`;          color = 'text-green-600'; }
+                else                 { status = `You owe ₹${Math.abs(amount).toFixed(2)}`; color = 'text-red-600';   }
+
+                const row = document.createElement('div');
+                row.className = 'border border-gray-200 rounded-xl p-4 hover:bg-gray-50 transition';
+                row.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold text-gray-800">${balance.user?.name || 'Unknown User'}</p>
+                            <p class="text-sm ${color}">${status}</p>
+                        </div>
+                    </div>`;
+                roommatesList.appendChild(row);
+            });
+        }
+
+    } catch (error) {
+        console.error(error);
+        showError('Dashboard failed to load. Check backend server, API routes, or database.');
+    }
+}
+
+async function logout() {
+    try {
+        await fetch('/api/auth/logout', { method: 'POST' });
         window.location.href = '/login.html';
-
     } catch (error) {
         alert('Logout failed');
     }
@@ -364,7 +357,102 @@
 
 loadDashboard();
 
-    </script>
+
+/* ══════════════════════════════════════
+   GROK AI CHAT
+══════════════════════════════════════ */
+
+let chatOpen = false;
+let isTyping = false;
+
+function toggleChat() {
+    chatOpen = !chatOpen;
+    const win   = document.getElementById('chat-window');
+    const badge = document.getElementById('chat-badge');
+    if (chatOpen) {
+        win.classList.remove('hidden');
+        badge.style.display = 'none';
+        document.getElementById('chat-input').focus();
+    } else {
+        win.classList.add('hidden');
+    }
+}
+
+function appendMessage(text, type) {
+    if (type === 'user') {
+        const suggestions = document.getElementById('chat-suggestions');
+        if (suggestions) suggestions.innerHTML = '';
+    }
+    const messages = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    msg.className = `chat-msg ${type}`;
+    msg.innerHTML = text.replace(/\n/g, '<br>');
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping() {
+    const messages = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg typing';
+    msg.id = 'typing-indicator';
+    msg.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function removeTyping() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+}
+
+function sendSuggestion(btn) {
+    const text = btn.textContent.replace(/^[^\w₹]*/, '').trim();
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+}
+
+async function sendMessage() {
+    if (isTyping) return;
+
+    const input = document.getElementById('chat-input');
+    const text  = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    appendMessage(text, 'user');
+    isTyping = true;
+    showTyping();
+
+    try {
+        const response = await fetch('/api/ai/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+        removeTyping();
+
+        if (!response.ok) {
+            appendMessage('⚠️ ' + (data.error || 'Something went wrong. Please try again.'), 'bot');
+        } else {
+            appendMessage(data.reply || "Sorry, I couldn't get a response.", 'bot');
+        }
+
+    } catch (err) {
+        removeTyping();
+        appendMessage("⚠️ Network error. Please check your connection.", 'bot');
+    }
+
+    isTyping = false;
+}
+
+document.getElementById('chat-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendMessage();
+});
+
+</script>
 
 </body>
 </html>

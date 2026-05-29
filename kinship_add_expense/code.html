@@ -1,533 +1,559 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Kinship - Add Expense</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "surface-variant": "#d3e4fe",
-                      "on-surface": "#0b1c30",
-                      "inverse-primary": "#b4c5ff",
-                      "background": "#f8f9ff",
-                      "secondary-container": "#86f2e4",
-                      "on-primary-container": "#eeefff",
-                      "secondary-fixed-dim": "#6bd8cb",
-                      "surface-container-low": "#eff4ff",
-                      "surface-tint": "#0053db",
-                      "on-secondary-fixed": "#00201d",
-                      "on-tertiary-fixed": "#40000d",
-                      "on-secondary-container": "#006f66",
-                      "primary-fixed-dim": "#b4c5ff",
-                      "on-surface-variant": "#434655",
-                      "surface-container-lowest": "#ffffff",
-                      "on-primary-fixed": "#00174b",
-                      "surface-container-high": "#dce9ff",
-                      "on-tertiary-container": "#ffecec",
-                      "primary-container": "#2563eb",
-                      "secondary": "#006a61",
-                      "error-container": "#ffdad6",
-                      "on-background": "#0b1c30",
-                      "tertiary-fixed-dim": "#ffb2b7",
-                      "inverse-on-surface": "#eaf1ff",
-                      "tertiary": "#ad0033",
-                      "surface-dim": "#cbdbf5",
-                      "on-secondary-fixed-variant": "#005049",
-                      "on-tertiary": "#ffffff",
-                      "surface-container-highest": "#d3e4fe",
-                      "primary-fixed": "#dbe1ff",
-                      "on-secondary": "#ffffff",
-                      "error": "#ba1a1a",
-                      "on-error-container": "#93000a",
-                      "outline-variant": "#c3c6d7",
-                      "surface-bright": "#f8f9ff",
-                      "on-primary": "#ffffff",
-                      "primary": "#004ac6",
-                      "inverse-surface": "#213145",
-                      "on-tertiary-fixed-variant": "#92002a",
-                      "surface-container": "#e5eeff",
-                      "tertiary-container": "#d22348",
-                      "outline": "#737686",
-                      "surface": "#f8f9ff",
-                      "on-error": "#ffffff",
-                      "on-primary-fixed-variant": "#003ea8",
-                      "secondary-fixed": "#89f5e7",
-                      "tertiary-fixed": "#ffdadb"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.25rem",
-                      "lg": "0.5rem",
-                      "xl": "0.75rem",
-                      "full": "9999px"
-              },
-              "spacing": {
-                      "md": "16px",
-                      "xl": "32px",
-                      "gutter": "16px",
-                      "lg": "24px",
-                      "sm": "12px",
-                      "xs": "4px",
-                      "container-margin": "20px",
-                      "base": "8px"
-              },
-              "fontFamily": {
-                      "body-lg": ["Inter"],
-                      "label-sm": ["Inter"],
-                      "label-md": ["Inter"],
-                      "headline-lg": ["Inter"],
-                      "display-lg": ["Inter"],
-                      "headline-lg-mobile": ["Inter"],
-                      "body-md": ["Inter"],
-                      "headline-md": ["Inter"]
-              },
-              "fontSize": {
-                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
-                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
-              }
-            },
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-variant": "#d3e4fe",
+                  "on-surface": "#0b1c30",
+                  "inverse-primary": "#b4c5ff",
+                  "background": "#f8f9ff",
+                  "secondary-container": "#86f2e4",
+                  "on-primary-container": "#eeefff",
+                  "secondary-fixed-dim": "#6bd8cb",
+                  "surface-container-low": "#eff4ff",
+                  "surface-tint": "#0053db",
+                  "on-secondary-fixed": "#00201d",
+                  "on-tertiary-fixed": "#40000d",
+                  "on-secondary-container": "#006f66",
+                  "primary-fixed-dim": "#b4c5ff",
+                  "on-surface-variant": "#434655",
+                  "surface-container-lowest": "#ffffff",
+                  "on-primary-fixed": "#00174b",
+                  "surface-container-high": "#dce9ff",
+                  "on-tertiary-container": "#ffecec",
+                  "primary-container": "#2563eb",
+                  "secondary": "#006a61",
+                  "error-container": "#ffdad6",
+                  "on-background": "#0b1c30",
+                  "tertiary-fixed-dim": "#ffb2b7",
+                  "inverse-on-surface": "#eaf1ff",
+                  "tertiary": "#ad0033",
+                  "surface-dim": "#cbdbf5",
+                  "on-secondary-fixed-variant": "#005049",
+                  "on-tertiary": "#ffffff",
+                  "surface-container-highest": "#d3e4fe",
+                  "primary-fixed": "#dbe1ff",
+                  "on-secondary": "#ffffff",
+                  "error": "#ba1a1a",
+                  "on-error-container": "#93000a",
+                  "outline-variant": "#c3c6d7",
+                  "surface-bright": "#f8f9ff",
+                  "on-primary": "#ffffff",
+                  "primary": "#004ac6",
+                  "inverse-surface": "#213145",
+                  "on-tertiary-fixed-variant": "#92002a",
+                  "surface-container": "#e5eeff",
+                  "tertiary-container": "#d22348",
+                  "outline": "#737686",
+                  "surface": "#f8f9ff",
+                  "on-error": "#ffffff",
+                  "on-primary-fixed-variant": "#003ea8",
+                  "secondary-fixed": "#89f5e7",
+                  "tertiary-fixed": "#ffdadb"
           },
-        }
-      </script>
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "md": "16px",
+                  "xl": "32px",
+                  "gutter": "16px",
+                  "lg": "24px",
+                  "sm": "12px",
+                  "xs": "4px",
+                  "container-margin": "20px",
+                  "base": "8px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "label-md": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "headline-lg-mobile": ["Inter"],
+                  "body-md": ["Inter"],
+                  "headline-md": ["Inter"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+</script>
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
-<!-- Top Navigation Anchor -->
+
+<!-- Top Navigation -->
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface shadow-sm">
 <nav class="flex justify-between items-center w-full px-container-margin md:px-xl py-base max-w-[1140px] mx-auto">
-<div class="flex items-center gap-base">
-<a href="/" class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
-<span class="material-symbols-outlined text-on-surface">close</span>
-</a>
-<h1 class="font-display-lg text-headline-md font-bold text-primary">Kinship</h1>
-</div>
-<div class="hidden md:flex gap-lg items-center">
-    <a
-        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-        href="/"
-    >
-        Dashboard
-    </a>
-
-    <a
-        class="font-label-md text-label-md text-primary border-b-2 border-primary font-bold pb-1"
-        href="/kinship_add_expense/code.html"
-    >
-        Expenses
-    </a>
-
-    <a
-        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-        href="/kinship_balances_breakdown/code.html"
-    >
-        Balances
-    </a>
-</div>
-<div class="flex items-center gap-md">
-<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
-<img alt="User profile" class="w-8 h-8 rounded-full bg-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzgW62llU0b5HkW1mXaK6wa3fOacZUFZHHIRldGfwkLkJmsNJzPuMSI9J9PAcPmHv6SPtqRZadL-aOOwe5EKAnOpIG_EtoXUynPG3IyQlAMcJAivq_30Plh_aa85DypNlFS1YW5AEIvT_1abO3BxwzEXE-aAlkPEVGFYsVO21ErDpWJgoPKJM1yehO5IG5yUxsE78Eyrb9bUTxogu3ohTR6cQY2G70j4Djl2dV7dJrzdZ8m6Wd-DfEgkHb6rq0X8HkJpBUbxt6TL4Y"/>
-</div>
+    <div class="flex items-center gap-base">
+        <a href="/" class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+            <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+        </a>
+        <h1 class="font-display-lg text-headline-md font-bold text-primary">Kinship</h1>
+    </div>
+    <div class="hidden md:flex gap-lg items-center">
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="/">Dashboard</a>
+        <a class="font-label-md text-label-md text-primary border-b-2 border-primary font-bold pb-1" href="/kinship_add_expense/code.html">Expenses</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="/kinship_balances_breakdown/code.html">Balances</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="/kinship_settle_up/code.html">Settle Up</a>
+    </div>
+    <div class="flex items-center gap-md">
+        <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+        <img id="user-avatar" alt="User profile" class="w-8 h-8 rounded-full bg-surface-container-high object-cover" src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff"/>
+    </div>
 </nav>
 </header>
-<!-- Main Content Area (Focused Form) -->
+
+<!-- Main Content -->
 <main class="pt-xl pb-32 px-container-margin md:px-xl max-w-[800px] mx-auto mt-16">
-<header class="mb-lg">
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Add Expense</h2>
-<p class="font-body-md text-on-surface-variant">Log a new shared cost with your roommates.</p>
-</header>
-<section class="grid grid-cols-1 md:grid-cols-12 gap-lg">
-<!-- Form Left Column: Core Details -->
-<div class="md:col-span-7 flex flex-col gap-lg">
-<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-primary">
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Description</label>
-<input id="desc-input" class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="e.g., Monthly Internet" type="text"/>
-</div>
-<div class="grid grid-cols-2 gap-md">
-<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Amount (₹)</label>
-<input id="amount-input" class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary transition-all" placeholder="0.00" type="number"/>
-</div>
-<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Date</label>
-<input id="date-input" class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary transition-all" type="date" value="2023-10-27"/>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Category</label>
-<div class="relative">
-<select id="category-input" class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md appearance-none focus:ring-2 focus:ring-primary transition-all">
-<option>Groceries</option>
-<option>Rent</option>
-<option>Utilities</option>
-<option>Entertainment</option>
-<option>Other</option>
-</select>
-<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
-</div>
-</div>
-<!-- Form Right Column: Split Logic -->
-<div class="md:col-span-5 flex flex-col gap-lg">
-<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
-<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Split with</h3>
-<div id="split-roommates-container" class="space-y-sm max-h-[200px] overflow-y-auto no-scrollbar">
-<!-- Roommates checkboxes rendered here -->
-</div>
-<div class="mt-lg pt-md border-t border-outline-variant">
-<label class="block font-label-md text-label-md text-on-surface-variant mb-md">Split Method</label>
-<div class="flex p-xs bg-surface-container-low rounded-xl">
-<button class="flex-1 py-base font-label-md text-label-sm-mobile bg-primary text-on-primary rounded-lg shadow-sm transition-all" id="btn-equally" onclick="setMethod('equally')">Equally</button>
-<button class="flex-1 py-base font-label-md text-label-sm-mobile text-on-surface-variant hover:text-primary transition-all" id="btn-exact" onclick="setMethod('exact')">Exact</button>
-<button class="flex-1 py-base font-label-md text-label-sm-mobile text-on-surface-variant hover:text-primary transition-all" id="btn-percent" onclick="setMethod('percent')">Percent</button>
-</div>
-</div>
-</div>
-<!-- Summary/Atmospheric Card -->
-<div class="relative overflow-hidden bg-primary-container text-on-primary-container p-lg rounded-xl shadow-lg">
-<div class="relative z-10">
-<p class="font-label-md text-label-md opacity-80 mb-xs">Your Share</p>
-<p class="font-display-lg text-display-lg font-bold" id="share-display">₹0.00</p>
-<p class="font-body-md mt-md opacity-90">Each person will pay an equal part of the total amount.</p>
-</div>
-<!-- Abstract Background Shape -->
-<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
-</div>
-</div>
-</section>
-<!-- Global CTA -->
-<div class="mt-xl flex flex-col md:flex-row gap-md items-center justify-between bg-surface-container-lowest p-md rounded-2xl shadow-lg border border-surface-container-high">
-<div class="flex items-center gap-md text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary">verified_user</span>
-<span class="font-label-md">Friendships are protected by transparent math.</span>
-</div>
-<button id="save-btn" class="w-full md:w-auto px-xl py-md bg-primary text-on-primary font-headline-md rounded-xl shadow-xl hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-sm">
-                Save Expense
-                <span class="material-symbols-outlined">send</span>
-</button>
-</div>
+    <header class="mb-lg">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Add Expense</h2>
+        <p class="font-body-md text-on-surface-variant">Log a new shared cost with your roommates.</p>
+    </header>
+
+    <!-- Error / Success Box -->
+    <div id="status-box" class="hidden mb-lg px-md py-sm rounded-xl text-body-md font-semibold"></div>
+
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+
+        <!-- Left Column: Core Details -->
+        <div class="md:col-span-7 flex flex-col gap-lg">
+
+            <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-primary">
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Description</label>
+                <input id="desc-input"
+                    class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all"
+                    placeholder="e.g., Monthly Internet"
+                    type="text"/>
+            </div>
+
+            <div class="grid grid-cols-2 gap-md">
+                <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Amount (₹)</label>
+                    <input id="amount-input"
+                        class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary transition-all"
+                        placeholder="0.00"
+                        type="number"
+                        min="0"
+                        step="0.01"/>
+                </div>
+                <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Date</label>
+                    <input id="date-input"
+                        class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary transition-all"
+                        type="date"/>
+                </div>
+            </div>
+
+            <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
+                <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Category</label>
+                <div class="relative">
+                    <select id="category-input"
+                        class="w-full bg-surface-container-low border-none rounded-lg p-md text-body-md appearance-none focus:ring-2 focus:ring-primary transition-all">
+                        <option>Groceries</option>
+                        <option>Rent</option>
+                        <option>Utilities</option>
+                        <option>Entertainment</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Split Logic -->
+        <div class="md:col-span-5 flex flex-col gap-lg">
+
+            <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Split with</h3>
+                <div id="split-roommates-container" class="space-y-sm max-h-[200px] overflow-y-auto no-scrollbar">
+                    <p class="text-on-surface-variant text-body-md">Loading roommates...</p>
+                </div>
+
+                <div class="mt-lg pt-md border-t border-outline-variant">
+                    <label class="block font-label-md text-label-md text-on-surface-variant mb-md">Split Method</label>
+                    <div class="flex p-xs bg-surface-container-low rounded-xl">
+                        <button class="flex-1 py-base font-label-md bg-primary text-on-primary rounded-lg shadow-sm transition-all" id="btn-equally" onclick="setMethod('equally')">Equally</button>
+                        <button class="flex-1 py-base font-label-md text-on-surface-variant hover:text-primary transition-all" id="btn-exact" onclick="setMethod('exact')">Exact</button>
+                        <button class="flex-1 py-base font-label-md text-on-surface-variant hover:text-primary transition-all" id="btn-percent" onclick="setMethod('percent')">Percent</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Share Summary Card -->
+            <div class="relative overflow-hidden bg-primary-container text-on-primary-container p-lg rounded-xl shadow-lg">
+                <div class="relative z-10">
+                    <p class="font-label-md text-label-md opacity-80 mb-xs">Your Share</p>
+                    <p class="font-display-lg text-display-lg font-bold" id="share-display">₹0.00</p>
+                    <p class="font-body-md mt-md opacity-90">Each person pays an equal part of the total.</p>
+                </div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Save Button -->
+    <div class="mt-xl flex flex-col md:flex-row gap-md items-center justify-between bg-surface-container-lowest p-md rounded-2xl shadow-lg border border-surface-container-high">
+        <div class="flex items-center gap-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-secondary">verified_user</span>
+            <span class="font-label-md">Friendships are protected by transparent math.</span>
+        </div>
+        <button id="save-btn"
+            class="w-full md:w-auto px-xl py-md bg-primary text-on-primary font-headline-md rounded-xl shadow-xl hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-sm">
+            Save Expense
+            <span class="material-symbols-outlined">send</span>
+        </button>
+    </div>
 </main>
-<!-- Bottom Navigation Shell (Mobile) -->
+
+<!-- Mobile Bottom Nav -->
 <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,0,0,0.05)] flex justify-around items-center px-4 py-2 rounded-t-xl">
-
-<a class="flex flex-col items-center justify-center text-on-surface-variant" href="/">
-<span class="material-symbols-outlined">home</span>
-<span class="font-label-sm text-[10px] mt-1">Home</span>
-</a>
-
-<a class="flex flex-col items-center justify-center text-primary" href="/kinship_add_expense/code.html">
-<span class="material-symbols-outlined">receipt_long</span>
-<span class="font-label-sm text-[10px] mt-1">Expense</span>
-</a>
-
-<a class="flex flex-col items-center justify-center text-on-surface-variant" href="/kinship_balances_breakdown/code.html">
-<span class="material-symbols-outlined">account_balance</span>
-<span class="font-label-sm text-[10px] mt-1">Balances</span>
-</a>
-
-<a class="flex flex-col items-center justify-center text-on-surface-variant" href="/kinship_settle_up/code.html">
-<span class="material-symbols-outlined">payments</span>
-<span class="font-label-sm text-[10px] mt-1">Settle</span>
-</a>
-
+    <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-sm text-[10px] mt-1">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary" href="/kinship_add_expense/code.html">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span class="font-label-sm text-[10px] mt-1">Expense</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/kinship_balances_breakdown/code.html">
+        <span class="material-symbols-outlined">account_balance</span>
+        <span class="font-label-sm text-[10px] mt-1">Balances</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/kinship_settle_up/code.html">
+        <span class="material-symbols-outlined">payments</span>
+        <span class="font-label-sm text-[10px] mt-1">Settle</span>
+    </a>
 </nav>
+
 <script>
-       function setMethod(method) {
-    currentSplitMethod = method;
+    // ── Set today's date as default ──
+    document.getElementById('date-input').value = new Date().toISOString().split('T')[0];
 
-    const btns = ['equally', 'exact', 'percent'];
-
-    btns.forEach(b => {
-        const el = document.getElementById(`btn-${b}`);
-
-        if (b === method) {
-            el.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
-            el.classList.remove('text-on-surface-variant');
-        } else {
-            el.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
-            el.classList.add('text-on-surface-variant');
-        }
-    });
-
-    renderUsers();
-    updateSplit();
-}
-
-        let users = [];
-let currentSplitMethod = 'equally';
-
-        async function fetchUsers() {
-            try {
-                const res = await fetch('/api/users');
-                users = await res.json();
-                renderUsers();
-            } catch (err) {
-                console.error("Failed to load users", err);
+    // ── Load logged-in user's avatar ──
+    fetch('/api/auth/me')
+        .then(r => r.json())
+        .then(user => {
+            if (user && user.avatar_url) {
+                document.getElementById('user-avatar').src = user.avatar_url;
             }
+        })
+        .catch(() => {});
+
+    // ── Status box helpers ──
+    function showError(message) {
+        const box = document.getElementById('status-box');
+        box.textContent = message;
+        box.className = 'mb-lg px-md py-sm rounded-xl text-body-md font-semibold bg-red-100 border border-red-300 text-red-700';
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showSuccess(message) {
+        const box = document.getElementById('status-box');
+        box.textContent = message;
+        box.className = 'mb-lg px-md py-sm rounded-xl text-body-md font-semibold bg-green-100 border border-green-300 text-green-700';
+        box.classList.remove('hidden');
+    }
+
+    // ── Split method state ──
+    let users = [];
+    let currentSplitMethod = 'equally';
+
+    function setMethod(method) {
+        currentSplitMethod = method;
+
+        ['equally', 'exact', 'percent'].forEach(b => {
+            const el = document.getElementById(`btn-${b}`);
+            if (b === method) {
+                el.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                el.classList.remove('text-on-surface-variant');
+            } else {
+                el.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                el.classList.add('text-on-surface-variant');
+            }
+        });
+
+        renderUsers();
+        updateSplit();
+    }
+
+    // ── Fetch users from API ──
+    async function fetchUsers() {
+        try {
+            const res = await fetch('/api/users');
+            if (!res.ok) throw new Error('Failed to load users');
+            users = await res.json();
+            renderUsers();
+        } catch (err) {
+            document.getElementById('split-roommates-container').innerHTML =
+                '<p class="text-red-600 text-body-md">Could not load roommates.</p>';
+        }
+    }
+
+    // ── Render roommate checkboxes ──
+    function renderUsers() {
+        const container = document.getElementById('split-roommates-container');
+        container.innerHTML = '';
+
+        if (!users.length) {
+            container.innerHTML = '<p class="text-on-surface-variant text-body-md">No other users found.</p>';
+            return;
         }
 
-        function renderUsers() {
-    const container = document.getElementById('split-roommates-container');
-    container.innerHTML = '';
+        users.forEach(u => {
+            let extraField = '';
 
-    users.forEach(u => {
-        let extraField = '';
+            if (currentSplitMethod === 'exact') {
+                extraField = `
+                    <input type="number" step="0.01" placeholder="₹ amount"
+                        class="split-value border border-outline-variant rounded-lg px-2 py-1 w-24 text-body-md focus:ring-2 focus:ring-primary"
+                        data-userid="${u.id}"/>
+                `;
+            }
+
+            if (currentSplitMethod === 'percent') {
+                extraField = `
+                    <input type="number" step="1" placeholder="%"
+                        class="split-value border border-outline-variant rounded-lg px-2 py-1 w-20 text-body-md focus:ring-2 focus:ring-primary"
+                        data-userid="${u.id}"/>
+                `;
+            }
+
+            const el = document.createElement('label');
+            el.className = 'flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer';
+            el.innerHTML = `
+                <div class="flex items-center gap-md">
+                    <img alt="${u.name}"
+                        class="w-8 h-8 rounded-full bg-surface-container-high object-cover"
+                        src="${u.avatar_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(u.name) + '&background=2563eb&color=fff'}"/>
+                    <span class="font-body-md text-on-surface">${u.name}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    ${extraField}
+                    <input checked
+                        class="w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary split-checkbox"
+                        data-userid="${u.id}"
+                        type="checkbox"/>
+                </div>
+            `;
+
+            container.appendChild(el);
+        });
+
+        document.querySelectorAll('.split-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateSplit);
+        });
+
+        document.querySelectorAll('.split-value').forEach(inp => {
+            inp.addEventListener('input', updateSplit);
+        });
+
+        updateSplit();
+    }
+
+    // ── Update "Your Share" display ──
+    const amountInput = document.getElementById('amount-input');
+    const shareDisplay = document.getElementById('share-display');
+
+    function updateSplit() {
+        const val = parseFloat(amountInput.value) || 0;
+        const checkedBoxes = document.querySelectorAll('.split-checkbox:checked');
+
+        if (checkedBoxes.length === 0) {
+            shareDisplay.innerText = '₹0.00';
+            return;
+        }
+
+        if (currentSplitMethod === 'equally') {
+            const split = (val / (checkedBoxes.length + 1)).toFixed(2);
+            shareDisplay.innerText = `₹${split}`;
+            return;
+        }
 
         if (currentSplitMethod === 'exact') {
-            extraField = `
-                <input
-                    type="number"
-                    step="0.01"
-                    placeholder="Amount"
-                    class="split-value border rounded px-2 py-1 w-24"
-                    data-userid="${u.id}"
-                />
-            `;
+            let total = 0;
+            document.querySelectorAll('.split-value').forEach(inp => {
+                total += parseFloat(inp.value) || 0;
+            });
+            shareDisplay.innerText = `₹${(val - total).toFixed(2)}`;
+            return;
         }
 
         if (currentSplitMethod === 'percent') {
-            extraField = `
-                <input
-                    type="number"
-                    step="1"
-                    placeholder="%"
-                    class="split-value border rounded px-2 py-1 w-20"
-                    data-userid="${u.id}"
-                />
-            `;
+            let totalPercent = 0;
+            document.querySelectorAll('.split-value').forEach(inp => {
+                totalPercent += parseFloat(inp.value) || 0;
+            });
+            const yourPercent = Math.max(0, 100 - totalPercent);
+            shareDisplay.innerText = `₹${((val * yourPercent) / 100).toFixed(2)}`;
+        }
+    }
+
+    amountInput.addEventListener('input', updateSplit);
+
+    // ── Handle Save ──
+    document.getElementById('save-btn').addEventListener('click', async () => {
+        const desc = document.getElementById('desc-input').value.trim();
+        const amt = parseFloat(amountInput.value);
+        const date = document.getElementById('date-input').value;
+        const category = document.getElementById('category-input').value;
+
+        if (!desc || desc.length < 2) {
+            showError('Please enter a description (at least 2 characters).');
+            return;
         }
 
-        const el = document.createElement('label');
-        el.className =
-            'flex items-center justify-between p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer';
+        if (!amt || amt <= 0) {
+            showError('Please enter a valid amount greater than 0.');
+            return;
+        }
 
-        el.innerHTML = `
-            <div class="flex items-center gap-md">
-                <img
-                    alt="${u.name}"
-                    class="w-8 h-8 rounded-full bg-surface-container-high object-cover"
-                    src="${u.avatar_url || 'https://via.placeholder.com/32'}"
-                />
-                <span class="font-body-md text-on-surface">${u.name}</span>
-            </div>
+        if (!date) {
+            showError('Please select a date.');
+            return;
+        }
 
-            <div class="flex items-center gap-2">
-                ${extraField}
-                <input
-                    checked
-                    class="w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary split-checkbox"
-                    data-userid="${u.id}"
-                    type="checkbox"
-                />
-            </div>
-        `;
+        const checkedBoxes = document.querySelectorAll('.split-checkbox:checked');
 
-        container.appendChild(el);
-    });
+        if (checkedBoxes.length === 0) {
+            showError('Please select at least one roommate to split with.');
+            return;
+        }
 
-    document.querySelectorAll('.split-checkbox').forEach(cb => {
-        cb.addEventListener('change', updateSplit);
-    });
+        const splits = [];
 
-    document.querySelectorAll('.split-value').forEach(inp => {
-        inp.addEventListener('input', updateSplit);
-    });
-    updateSplit();
-}
+        if (currentSplitMethod === 'equally') {
+            const totalParticipants = checkedBoxes.length + 1;
+            const sharePerPerson = Math.floor((amt / totalParticipants) * 100) / 100;
+            let runningTotal = 0;
 
-        // Simple interactive feedback for amount
-        const amountInput = document.getElementById('amount-input');
-        const shareDisplay = document.getElementById('share-display');
-        
-        function updateSplit() {
-    const val = parseFloat(amountInput.value) || 0;
-    const checkedBoxes = document.querySelectorAll('.split-checkbox:checked');
+            checkedBoxes.forEach((cb, index) => {
+                let splitAmount;
+                if (index === checkedBoxes.length - 1) {
+                    splitAmount = +(amt - sharePerPerson - runningTotal).toFixed(2);
+                } else {
+                    splitAmount = sharePerPerson;
+                    runningTotal += sharePerPerson;
+                }
+                splits.push({ user_id: parseInt(cb.getAttribute('data-userid')), amount: splitAmount });
+            });
+        }
 
-    if (checkedBoxes.length === 0) {
-        shareDisplay.innerText = '₹0.00';
-        return;
-    }
+        if (currentSplitMethod === 'exact') {
+            let total = 0;
 
-    if (currentSplitMethod === 'equally') {
-    const split = (val / (checkedBoxes.length + 1)).toFixed(2);
-    shareDisplay.innerText = `₹${split}`;
-    return;
-}
+            checkedBoxes.forEach(cb => {
+                const userId = cb.getAttribute('data-userid');
+                const inp = document.querySelector(`.split-value[data-userid="${userId}"]`);
+                const value = parseFloat(inp?.value) || 0;
+                total += value;
+                splits.push({ user_id: parseInt(userId), amount: value });
+            });
 
-    if (currentSplitMethod === 'exact') {
-        let total = 0;
-
-        document.querySelectorAll('.split-value').forEach(inp => {
-            total += parseFloat(inp.value) || 0;
-        });
-
-        shareDisplay.innerText = `₹${total.toFixed(2)}`;
-        return;
-    }
-
-    if (currentSplitMethod === 'percent') {
-        let totalPercent = 0;
-
-        document.querySelectorAll('.split-value').forEach(inp => {
-            totalPercent += parseFloat(inp.value) || 0;
-        });
-
-        const exactAmount = (val * totalPercent) / 100;
-
-        shareDisplay.innerText = `₹${exactAmount.toFixed(2)}`;
-    }
-}
-
-        amountInput.addEventListener('input', updateSplit);
-        
-        // Handle Submit
-        document.getElementById('save-btn').addEventListener('click', async () => {
-            const desc = document.getElementById('desc-input').value;
-            const amt = parseFloat(amountInput.value);
-            const date = document.getElementById('date-input').value;
-            const category = document.getElementById('category-input').value;
-            
-            if (!desc || !amt) {
-                alert("Please enter description and amount.");
+            if (total <= 0) {
+                showError('Please enter split amounts for each selected roommate.');
                 return;
             }
 
-            const checkedBoxes = document.querySelectorAll('.split-checkbox:checked');
-const count = checkedBoxes.length;
-
-if (count === 0) {
-    alert('Select at least one roommate');
-    return;
-}
-
-const splits = [];
-console.log('CURRENT MODE:', currentSplitMethod);
-if (currentSplitMethod === 'equally') {
-    const totalParticipants = count + 1;
-    const sharePerPerson = Math.floor((amt / totalParticipants) * 100) / 100;
-
-    let runningTotal = 0;
-
-    checkedBoxes.forEach((cb, index) => {
-        let splitAmount;
-
-        if (index === count - 1) {
-            splitAmount = +(amt - sharePerPerson - runningTotal).toFixed(2);
-        } else {
-            splitAmount = sharePerPerson;
-            runningTotal += sharePerPerson;
-        }
-
-        splits.push({
-            user_id: parseInt(cb.getAttribute('data-userid')),
-            amount: splitAmount
-        });
-    });
-}
-
-if (currentSplitMethod === 'exact') {
-    let total = 0;
-
-    checkedBoxes.forEach(cb => {
-        const userId = cb.getAttribute('data-userid');
-
-        const inp = document.querySelector(
-            `.split-value[data-userid="${userId}"]`
-        );
-
-        const value = parseFloat(inp?.value) || 0;
-
-        total += value;
-
-        splits.push({
-            user_id: parseInt(userId),
-            amount: value
-        });
-    });
-
-    if (total <= 0 || total > amt) {
-        alert('Split total cannot exceed expense amount');
-        return;
-    }
-}
-
-if (currentSplitMethod === 'percent') {
-    let totalPercent = 0;
-    let runningTotal = 0;
-
-    const selectedInputs = [];
-
-    checkedBoxes.forEach(cb => {
-        const userId = cb.getAttribute('data-userid');
-
-        const inp = document.querySelector(
-            `.split-value[data-userid="${userId}"]`
-        );
-
-        if (inp) {
-            selectedInputs.push(inp);
-            totalPercent += parseFloat(inp.value) || 0;
-        }
-    });
-
-    if (totalPercent <= 0 || totalPercent > 100) {
-        alert('Percent total must be between 1% and 100%');
-        return;
-    }
-
-    selectedInputs.forEach((inp, index) => {
-        const percent = parseFloat(inp.value) || 0;
-        let splitAmount;
-
-        if (index === selectedInputs.length - 1) {
-            splitAmount = +(amt - runningTotal).toFixed(2);
-        } else {
-            splitAmount = +((amt * percent) / 100).toFixed(2);
-            runningTotal += splitAmount;
-        }
-
-        splits.push({
-            user_id: parseInt(inp.getAttribute('data-userid')),
-            amount: splitAmount
-        });
-    });
-}
-
-            try {
-                const res = await fetch('/api/expenses', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ description: desc, amount: amt, date, category, splits })
-                });
-                const data = await res.json();
-                if (data.success) {
-    alert('Expense saved!');
-    window.location.href = '/';
-} else {
-   alert(JSON.stringify(data));
-}
-            } catch (err) {
-                console.error("Failed to save expense", err);
+            if (total > amt) {
+                showError('Split total cannot exceed the expense amount.');
+                return;
             }
-        });
+        }
 
-        fetchUsers();
-    </script>
-</body></html>
+        if (currentSplitMethod === 'percent') {
+            let totalPercent = 0;
+            let runningTotal = 0;
+            const selectedInputs = [];
+
+            checkedBoxes.forEach(cb => {
+                const userId = cb.getAttribute('data-userid');
+                const inp = document.querySelector(`.split-value[data-userid="${userId}"]`);
+                if (inp) {
+                    selectedInputs.push(inp);
+                    totalPercent += parseFloat(inp.value) || 0;
+                }
+            });
+
+            if (totalPercent <= 0 || totalPercent > 100) {
+                showError('Percent total must be between 1% and 100%.');
+                return;
+            }
+
+            selectedInputs.forEach((inp, index) => {
+                const percent = parseFloat(inp.value) || 0;
+                let splitAmount;
+                if (index === selectedInputs.length - 1) {
+                    splitAmount = +(amt - runningTotal).toFixed(2);
+                } else {
+                    splitAmount = +((amt * percent) / 100).toFixed(2);
+                    runningTotal += splitAmount;
+                }
+                splits.push({ user_id: parseInt(inp.getAttribute('data-userid')), amount: splitAmount });
+            });
+        }
+
+        const btn = document.getElementById('save-btn');
+        btn.disabled = true;
+        btn.innerHTML = 'Saving... <span class="material-symbols-outlined">hourglass_empty</span>';
+
+        try {
+            const res = await fetch('/api/expenses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ description: desc, amount: amt, date, category, splits })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                showSuccess('Expense saved! Redirecting to dashboard...');
+                setTimeout(() => { window.location.href = '/'; }, 1200);
+            } else {
+                showError(data.error || 'Failed to save expense. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = 'Save Expense <span class="material-symbols-outlined">send</span>';
+            }
+
+        } catch (err) {
+            showError('Network error. Please check your connection and try again.');
+            btn.disabled = false;
+            btn.innerHTML = 'Save Expense <span class="material-symbols-outlined">send</span>';
+        }
+    });
+
+    fetchUsers();
+</script>
+</body>
+</html>
